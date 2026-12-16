@@ -48,6 +48,8 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 | 10h20| E2| "Etape 3"| Etape 3|
 | 10h46| E1| "Etape 4"| Etape 4|
 | 11h18 | E1 | "Configuration MVC" | Etape 5 |
+| 13h13 | E2 | "Etape 5 : formulaire de saisie" | Etape 5 |
+| 14h20 | E2 |  "Etape 5 : page salaire et pourcentages" | Etape 5 |
 ---
 
 ## 3. Étape 1 – Conception et base de données
@@ -480,7 +482,7 @@ Ajouter les images dans le dossier `captures/` du dépôt et les référencer :
 
 - Saisie d'une intervention : ![saisie](captures/saisie.png)
 - Liste par jour : ![liste](./captures/liste.png)
-- Salaire : `![salaire](captures/salaire.png)`
+- Salaire : ![salaire](captures/salaire.png)
 
 ### 7.4 Fonctionnalités non terminées ou limites connues
 
@@ -536,7 +538,7 @@ Décrire un cas où la réponse proposée était fausse ou inadaptée, et la cor
 ### Apprentissages principaux (3 lignes maximum par étudiant)
 
 - Étudiant 1 : J'ai mieux maitrisé flight ; j'ai quelque bloc sur les requêtes mais l'ia aide beaucoup ;  
-- Étudiant 2 :
+- Étudiant 2 : gestion de temps plus rentable grace a l'IA, pratique plus serieuse de Framework (Flight).
 
 ### Déclaration
 
@@ -546,7 +548,3 @@ Signatures (noms) :
 
 Rabemananjara
 Razafimbelo    
-
-
-
-
