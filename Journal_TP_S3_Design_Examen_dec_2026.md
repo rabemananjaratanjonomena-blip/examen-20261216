@@ -92,60 +92,60 @@ pourcentage(id_pourcentage, date_effet, taux_inferieur, taux_superieur)
 
 ### 3.4 Script de création et données de test
 
-Fichiers du dépôt : `sql/` (indiquer les noms)
+Fichiers du dépôt : `sql/tracteur_sqlite.sql` 
 
 ```sql
 CREATE TABLE tracteur (
-    id_tracteur INT AUTO_INCREMENT PRIMARY KEY,
-    nom VARCHAR(50),
-    recette_min DECIMAL(12,2)
+    id_tracteur INTEGER PRIMARY KEY,
+    nom TEXT,
+    recette_min REAL
 );
 
 CREATE TABLE chauffeur (
-    id_chauffeur INT AUTO_INCREMENT PRIMARY KEY,
-    nom VARCHAR(50)
+    id_chauffeur INTEGER PRIMARY KEY,
+    nom TEXT
 );
 
 CREATE TABLE parcelle (
-    id_parcelle INT AUTO_INCREMENT PRIMARY KEY,
-    nom VARCHAR(80),
-    surface_ha DECIMAL(8,2)
+    id_parcelle INTEGER PRIMARY KEY,
+    nom TEXT,
+    surface_ha REAL
 );
 
 CREATE TABLE affectation (
-    id_affectation INT AUTO_INCREMENT PRIMARY KEY,
-    date_jour DATE,
-    id_tracteur INT,
-    id_chauffeur INT,
+    id_affectation INTEGER PRIMARY KEY,
+    date_jour TEXT,
+    id_tracteur INTEGER,
+    id_chauffeur INTEGER,
     FOREIGN KEY (id_tracteur) REFERENCES tracteur(id_tracteur),
     FOREIGN KEY (id_chauffeur) REFERENCES chauffeur(id_chauffeur)
 );
 
 CREATE TABLE intervention (
-    id_intervention INT AUTO_INCREMENT PRIMARY KEY,
-    id_affectation INT,
-    id_parcelle INT,
-    date_debut DATETIME,
-    date_fin DATETIME,
-    recette DECIMAL(12,2),
-    gasoil DECIMAL(12,2),
+    id_intervention INTEGER PRIMARY KEY,
+    id_affectation INTEGER,
+    id_parcelle INTEGER,
+    date_debut TEXT,
+    date_fin TEXT,
+    recette REAL,
+    gasoil REAL,
     FOREIGN KEY (id_affectation) REFERENCES affectation(id_affectation),
     FOREIGN KEY (id_parcelle) REFERENCES parcelle(id_parcelle)
 );
 
 CREATE TABLE panne (
-    id_panne INT AUTO_INCREMENT PRIMARY KEY,
-    id_tracteur INT,
-    date_debut DATE,
-    date_fin DATE,
+    id_panne INTEGER PRIMARY KEY,
+    id_tracteur INTEGER,
+    date_debut TEXT,
+    date_fin TEXT,
     FOREIGN KEY (id_tracteur) REFERENCES tracteur(id_tracteur)
 );
 
 CREATE TABLE pourcentage (
-    id_pourcentage INT AUTO_INCREMENT PRIMARY KEY,
-    date_effet DATE,
-    taux_inferieur DECIMAL(5,2),
-    taux_superieur DECIMAL(5,2)
+    id_pourcentage INTEGER PRIMARY KEY,
+    date_effet TEXT,
+    taux_inferieur REAL,
+    taux_superieur REAL
 );
 
 INSERT INTO tracteur (id_tracteur, nom, recette_min) VALUES
@@ -206,16 +206,56 @@ Jeu de données : nombre de tracteurs, de chauffeurs, d'interventions, de jours 
 ### Demande 1 – Liste par jour des tracteurs et du chauffeur (hectares, recette, gasoil)
 
 ```sql
+SELECT
+    a.date_jour,
+    t.nom AS tracteur,
+    c.nom AS chauffeur,
+    SUM(p.surface_ha) AS hectares_travailles,
+    SUM(i.recette) AS montant_recette,
+    SUM(i.gasoil) AS montant_gasoil
 
+FROM affectation a
+
+JOIN tracteur t
+    ON a.id_tracteur = t.id_tracteur
+
+JOIN chauffeur c
+    ON a.id_chauffeur = c.id_chauffeur
+
+JOIN intervention i
+    ON a.id_affectation = i.id_affectation
+
+JOIN parcelle p
+    ON i.id_parcelle = p.id_parcelle
+
+GROUP BY
+    a.date_jour,
+    t.id_tracteur,
+    c.id_chauffeur
+
+ORDER BY a.date_jour;
 ```
 
 Résultat obtenu (copie du tableau ou capture) :
 
 ```text
++------------+---------------------+-----------+---------------------+-----------------+----------------+
+| date_jour  | tracteur            | chauffeur | hectares_travailles | montant_recette | montant_gasoil |
++------------+---------------------+-----------+---------------------+-----------------+----------------+
+| 2026-12-07 | Kubota L4018        | Rakoto    |                2.30 |       330000.00 |       90000.00 |
+| 2026-12-07 | Massey Ferguson 240 | Rabe      |                2.00 |       250000.00 |       65000.00 |
+| 2026-12-07 | John Deere 5050     | Randria   |                2.00 |       200000.00 |       60000.00 |
+| 2026-12-08 | Kubota L4018        | Rabe      |                2.00 |       240000.00 |       70000.00 |
+| 2026-12-08 | Massey Ferguson 240 | Randria   |                2.50 |       280000.00 |       70000.00 |
+| 2026-12-08 | John Deere 5050     | Rakoto    |                4.50 |       410000.00 |      120000.00 |
+| 2026-12-09 | Kubota L4018        | Randria   |                1.50 |       170000.00 |       45000.00 |
+| 2026-12-09 | John Deere 5050     | Rabe      |                1.20 |       160000.00 |       50000.00 |
++------------+---------------------+-----------+---------------------+-----------------+----------------+
+
 
 ```
 
-Difficultés rencontrées :
+Difficultés rencontrées : Un peu long à écrire .
 
 ### Demande 2 – Total du bénéfice par tracteur
 
