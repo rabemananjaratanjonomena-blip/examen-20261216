@@ -67,17 +67,11 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 
 Coller ici le schéma (image ou texte) :
 
-```text
+<!-- ```text -->
 
-tracteur(id_tracteur, nom, recette_min)
-chauffeur(id_chauffeur, nom)
-parcelle(id_parcelle, nom, surface_ha)
-affectation(id_affectation, date_jour, #id_tracteur, #id_chauffeur)
-intervention(id_intervention, date_debut, date_fin, recette, gasoil, #id_affectation, #id_parcelle)
-panne(id_panne, date_debut, date_fin, #id_tracteur)
-pourcentage(id_pourcentage, date_effet, taux_inferieur, taux_superieur)
+![Schéma de la base](./schema/relations_tables_tracteurs.png)
 
-```
+<!-- ``` -->
 
 ### 3.3 Choix de conception à justifier
 
@@ -226,17 +220,18 @@ ORDER BY a.date_jour, t.id_tracteur;
 Résultat obtenu (copie du tableau ou capture) :
 
 ```text
-
-date_jour   tracteur             chauffeur  hectares_travailles  montant_recette  montant_gasoil
-----------  -------------------  ---------  -------------------  ---------------  --------------
-2026-12-07  Kubota L4018         Rakoto     2.3                  330000.0         90000.0
-2026-12-07  Massey Ferguson 240  Rabe       2.0                  250000.0         65000.0
-2026-12-07  John Deere 5050      Randria    2.0                  200000.0         60000.0
-2026-12-08  Kubota L4018         Rabe       2.0                  240000.0         70000.0
-2026-12-08  Massey Ferguson 240  Randria    2.5                  280000.0         70000.0
-2026-12-08  John Deere 5050      Rakoto     4.5                  410000.0         120000.0
-2026-12-09  Kubota L4018         Randria    1.5                  170000.0         45000.0
-2026-12-09  John Deere 5050      Rabe       1.2                  160000.0         50000.0
+╭────────────┬─────────────────────┬───────────┬─────────────────────┬─────────────────┬────────────────╮
+│ date_jour  │      tracteur       │ chauffeur │ hectares_travailles │ montant_recette │ montant_gasoil │
+╞════════════╪═════════════════════╪═══════════╪═════════════════════╪═════════════════╪════════════════╡
+│ 2026-12-07 │ Kubota L4018        │ Rakoto    │                 2.3 │        330000.0 │        90000.0 │
+│ 2026-12-07 │ Massey Ferguson 240 │ Rabe      │                 2.0 │        250000.0 │        65000.0 │
+│ 2026-12-07 │ John Deere 5050     │ Randria   │                 2.0 │        200000.0 │        60000.0 │
+│ 2026-12-08 │ Kubota L4018        │ Rabe      │                 2.0 │        240000.0 │        70000.0 │
+│ 2026-12-08 │ Massey Ferguson 240 │ Randria   │                 2.5 │        280000.0 │        70000.0 │
+│ 2026-12-08 │ John Deere 5050     │ Rakoto    │                 4.5 │        410000.0 │       120000.0 │
+│ 2026-12-09 │ Kubota L4018        │ Randria   │                 1.5 │        170000.0 │        45000.0 │
+│ 2026-12-09 │ John Deere 5050     │ Rabe      │                 1.2 │        160000.0 │        50000.0 │
+╰────────────┴─────────────────────┴───────────┴─────────────────────┴─────────────────┴────────────────╯
 ```
 
 Difficultés rencontrées : Un peu long à écrire .
@@ -258,11 +253,13 @@ ORDER BY t.id_tracteur;
 Résultat obtenu :
 
 ```text
-tracteur             benefice
--------------------  --------
-Kubota L4018         535000.0
-Massey Ferguson 240  395000.0
-John Deere 5050      540000.0
+╭─────────────────────┬──────────╮
+│      tracteur       │ benefice │
+╞═════════════════════╪══════════╡
+│ Kubota L4018        │ 535000.0 │
+│ Massey Ferguson 240 │ 395000.0 │
+│ John Deere 5050     │ 540000.0 │
+╰─────────────────────┴──────────╯
 
 ```
 
@@ -290,12 +287,13 @@ ORDER BY a.date_jour;
 Résultat obtenu :
 
 ```text
-date_jour   benefice
-----------  --------
-2026-12-07  565000.0
-2026-12-08  670000.0
-2026-12-09  235000.0
-
+╭────────────┬──────────╮
+│ date_jour  │ benefice │
+╞════════════╪══════════╡
+│ 2026-12-07 │ 565000.0 │
+│ 2026-12-08 │ 670000.0 │
+│ 2026-12-09 │ 235000.0 │
+╰────────────┴──────────╯
 ```
 
 ---
@@ -371,6 +369,8 @@ WHERE NOT EXISTS (
       AND (p.date_fin >= '2026-12-15' OR p.date_fin IS NULL)
 )
 ORDER BY date_recherche, nom;
+
+-- aide de ChatGPT
 ```
 
 ---
@@ -412,15 +412,18 @@ ORDER BY a.date_jour, c.id_chauffeur;
 Résultat obtenu :
 
 ```text
-2026-12-07|Rakoto|330000.0|300000.0|66000.0
-2026-12-07|Rabe|250000.0|250000.0|50000.0
-2026-12-07|Randria|200000.0|350000.0|12000.0
-2026-12-08|Rakoto|410000.0|350000.0|82000.0
-2026-12-08|Rabe|240000.0|300000.0|14400.0
-2026-12-08|Randria|280000.0|250000.0|56000.0
-2026-12-09|Rabe|160000.0|350000.0|9600.0
-2026-12-09|Randria|170000.0|300000.0|10200.0
-
+╭────────────┬───────────┬─────────────────────┬─────────────┬─────────╮
+│ date_jour  │ chauffeur │ recette_journaliere │ recette_min │ salaire │
+╞════════════╪═══════════╪═════════════════════╪═════════════╪═════════╡
+│ 2026-12-07 │ Rakoto    │            330000.0 │    300000.0 │ 66000.0 │
+│ 2026-12-07 │ Rabe      │            250000.0 │    250000.0 │ 50000.0 │
+│ 2026-12-07 │ Randria   │            200000.0 │    350000.0 │ 12000.0 │
+│ 2026-12-08 │ Rakoto    │            410000.0 │    350000.0 │ 82000.0 │
+│ 2026-12-08 │ Rabe      │            240000.0 │    300000.0 │ 14400.0 │
+│ 2026-12-08 │ Randria   │            280000.0 │    250000.0 │ 56000.0 │
+│ 2026-12-09 │ Rabe      │            160000.0 │    350000.0 │  9600.0 │
+│ 2026-12-09 │ Randria   │            170000.0 │    300000.0 │ 10200.0 │
+╰────────────┴───────────┴─────────────────────┴─────────────┴─────────╯
 ```
 
 ### Modification des pourcentages
