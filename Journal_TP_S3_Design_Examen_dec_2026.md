@@ -33,7 +33,7 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 |---|---|---|---|---|
 | 1. Conception et base de données | E1 E2 | 8h50 | 09h29| oui|
 | 2. Requêtes SQL : activité et bénéfices | | | | |
-| 3. Pannes et disponibilité | | | | |
+| 3. Pannes et disponibilité | E2 | 10h02| 10h21 | oui |
 | 4. Salaire et pourcentages modifiables | | | | |
 | 5. Application web (3 pages) | | | | |
 | Bonus : interventions les plus rentables | | | | |
@@ -293,12 +293,69 @@ Dates testées (au moins une date avec panne, une date sans panne, une date en l
 
 | Date testée | Tracteurs attendus | Tracteurs obtenus | Conforme |
 |---|---|---|---|
-| | | | |
-| | | | |
-| | | | |
+| 08/12/2026 (sans panne)| 	Kubota, Massey Ferguson, John Deere|	Kubota, Massey Ferguson, John Deere | oui |
+| 10/12/2026 (pendant une panne)| Kubota, John Deere| Kubota, John Deere| oui |
+| 11/12/2026 (dernier jour de panne) | Kubota, John Deere | Kubota, John Deere | oui |
 
 ```sql
+SELECT '2026-12-08' AS date_recherche, t.nom
+FROM tracteur t
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM panne p
+    WHERE p.id_tracteur = t.id_tracteur
+      AND p.date_debut <= '2026-12-08'
+      AND (p.date_fin >= '2026-12-08' OR p.date_fin IS NULL)
+)
 
+UNION ALL
+
+SELECT '2026-12-10', t.nom
+FROM tracteur t
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM panne p
+    WHERE p.id_tracteur = t.id_tracteur
+      AND p.date_debut <= '2026-12-10'
+      AND (p.date_fin >= '2026-12-10' OR p.date_fin IS NULL)
+)
+
+UNION ALL
+
+SELECT '2026-12-11', t.nom
+FROM tracteur t
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM panne p
+    WHERE p.id_tracteur = t.id_tracteur
+      AND p.date_debut <= '2026-12-11'
+      AND (p.date_fin >= '2026-12-11' OR p.date_fin IS NULL)
+)
+
+UNION ALL
+
+SELECT '2026-12-12', t.nom
+FROM tracteur t
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM panne p
+    WHERE p.id_tracteur = t.id_tracteur
+      AND p.date_debut <= '2026-12-12'
+      AND (p.date_fin >= '2026-12-12' OR p.date_fin IS NULL)
+)
+
+UNION ALL
+
+SELECT '2026-12-15', t.nom
+FROM tracteur t
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM panne p
+    WHERE p.id_tracteur = t.id_tracteur
+      AND p.date_debut <= '2026-12-15'
+      AND (p.date_fin >= '2026-12-15' OR p.date_fin IS NULL)
+)
+ORDER BY date_recherche, nom;
 ```
 
 ---
