@@ -470,7 +470,7 @@ Test réalisé (avant et après modification) :
 
 | Page | Route | Contrôleur et méthode | Réalisée (oui, non, partielle) | Responsable |
 |---|---|---|---|---|
-| Saisie d'une intervention | GET/saisie; POST/saisie| SaisieController; formulaire|  | |
+| Saisie d'une intervention | GET/saisie; POST/saisie| SaisieController; formulaire,afficher,enregistrer| oui | E2|
 | Liste par jour avec filtre sur la date | GET/; GET/intervention; POST/intervention| InterventionController.php; index| oui | E1 |
 | Salaire journalier et modification des pourcentages | | | | |
 
