@@ -14,7 +14,7 @@
 | Lien du dépôt Git |https://github.com/rabemananjaratanjonomena-blip/examen-20261216.git |
 | SGBD choisi (MySQL ou PostgreSQL) |Sqlite |
 | Heure de début du TP | 8h 30|
-| Heure de fin du TP | |
+| Heure de fin du TP |14h 34 |
 
 ### Membres du binôme
 
@@ -474,7 +474,7 @@ Test réalisé (avant et après modification) :
 |---|---|---|---|---|
 | Saisie d'une intervention | GET/saisie; POST/saisie| SaisieController; formulaire,afficher,enregistrer| oui | E2|
 | Liste par jour avec filtre sur la date | GET/; GET/intervention; POST/intervention| InterventionController.php; index| oui | E1 |
-| Salaire journalier et modification des pourcentages | | | | |
+| Salaire journalier et modification des pourcentages | GET/salaire; POST/salaire/pourcentage|SalaireController;index,afficher,udpate |oui |E2 |
 
 ### 7.3 Captures d'écran
 
