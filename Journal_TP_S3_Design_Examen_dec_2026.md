@@ -35,7 +35,7 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 | 2. Requêtes SQL : activité et bénéfices | E1|9h30 |10h | oui|
 | 3. Pannes et disponibilité | E2 | 10h02| 10h21 | oui |
 | 4. Salaire et pourcentages modifiables | E1|10h00 | 10H49 | oui|
-| 5. Application web (3 pages) | E1 E2| 10h53| | |
+| 5. Application web (3 pages) | E1 E2| 10h53|12h |non |
 | Bonus : interventions les plus rentables | | | | |
 | Bonus : taux de pannes mensuel | | | | |
 
@@ -47,6 +47,7 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 | 10h| Tanjonomena|"Etape 2" | Etape 2|
 | 10h20| Ryan| "Etape 3"| Etape 3|
 | 10h46| Tanjonomena| "Etape 4"| Etape 4|
+| 11h18| Tanjonomena| "Configuration MVC"| Etape 5|
 
 ---
 
@@ -479,7 +480,7 @@ Test réalisé (avant et après modification) :
 Ajouter les images dans le dossier `captures/` du dépôt et les référencer :
 
 - Saisie d'une intervention : `![saisie](captures/saisie.png)`
-- Liste par jour : `![liste](captures/liste.png)`
+- Liste par jour : ![liste](./captures/liste.png)
 - Salaire : `![salaire](captures/salaire.png)`
 
 ### 7.4 Fonctionnalités non terminées ou limites connues
