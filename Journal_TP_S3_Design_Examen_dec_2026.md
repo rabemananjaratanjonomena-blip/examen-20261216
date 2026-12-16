@@ -35,7 +35,7 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 | 2. Requêtes SQL : activité et bénéfices | E1|9h30 |10h | oui|
 | 3. Pannes et disponibilité | E2 | 10h02| 10h21 | oui |
 | 4. Salaire et pourcentages modifiables | E1|10h00 | 10H49 | oui|
-| 5. Application web (3 pages) | E1 E2| 10h53|12h |non |
+| 5. Application web (3 pages) | E1 E2| 10h53|14h16 |oui |
 | Bonus : interventions les plus rentables | | | | |
 | Bonus : taux de pannes mensuel | | | | |
 
@@ -484,7 +484,7 @@ Ajouter les images dans le dossier `captures/` du dépôt et les référencer :
 
 ### 7.4 Fonctionnalités non terminées ou limites connues
 
--
+- 
 -
 
 ---
@@ -511,8 +511,8 @@ Lister **chaque** prompt utilisé (assistant IA, moteur de recherche, forum), sa
 
 | N° | Heure | Étudiant | Outil | Prompt envoyé (copie intégrale) | Utilisation de la réponse (reprise telle quelle, adaptée, rejetée) |
 |---|---|---|---|---|---|
-| 1 | | | | | |
-| 2 | | | | | |
+| 1 | 10h00| E1|Claude |comment je pourrais transformer sa(demande 5 etape 4) en requêtes car je ne comprend pas . explique moi brièvement en exemple .Pour repondre a cette demande  |adapté |
+| 2 | 10h20| E1| Claude | le salaire d'un chauffeur dépend de  pourcentages (6 % et 20 %) qui peuvent  être modifiés. Quand je les change, les salaires des jours passés ne doivent pas bouger. Propose une solution simple et explique brièvement. dis moi la meilleur solution entre historique et date d'effet| adapté |
 | 3 |12h | E2 | claude | site moi les fonctions qui manquent pour la saisie de l'intervention, allons etape par etape, step by setp pour cette question. | adaptée|
 
 ### Exemple de réponse de l'IA corrigée ou rejetée
@@ -525,15 +525,17 @@ Décrire un cas où la réponse proposée était fausse ou inadaptée, et la cor
 
 ### Fonctionnalités opérationnelles
 
--
+- liste.php
+- saisie.php
+- salaire.php
 
 ### Points bloquants restants
 
--
+- bonus ; 
 
 ### Apprentissages principaux (3 lignes maximum par étudiant)
 
-- Étudiant 1 :
+- Étudiant 1 : J'ai mieux maitrisé flight ; j'ai quelque bloc sur les requêtes mais l'ia aide beaucoup ;  
 - Étudiant 2 :
 
 ### Déclaration
@@ -541,3 +543,10 @@ Décrire un cas où la réponse proposée était fausse ou inadaptée, et la cor
 Nous déclarons que chaque membre du binôme peut expliquer l'ensemble du code et des requêtes rendus.
 
 Signatures (noms) : 
+
+Rabemananjara
+Razafimbelo    
+
+
+
+
