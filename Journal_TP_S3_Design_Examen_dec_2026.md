@@ -32,10 +32,10 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 | Étape | Responsable (E1, E2 ou les deux) | Début | Fin | Terminée (oui, non, partielle) |
 |---|---|---|---|---|
 | 1. Conception et base de données | E1 E2 | 8h50 | 09h29| oui|
-| 2. Requêtes SQL : activité et bénéfices | | | | |
+| 2. Requêtes SQL : activité et bénéfices | E1|9h30 |10h | oui|
 | 3. Pannes et disponibilité | E2 | 10h02| 10h21 | oui |
-| 4. Salaire et pourcentages modifiables | | | | |
-| 5. Application web (3 pages) | | | | |
+| 4. Salaire et pourcentages modifiables | E1|10h00 | 10H49 | oui|
+| 5. Application web (3 pages) | E1 E2| 10h53| | |
 | Bonus : interventions les plus rentables | | | | |
 | Bonus : taux de pannes mensuel | | | | |
 
@@ -44,8 +44,9 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 | Heure | Auteur | Message du commit | Étape concernée |
 |---|---|---|---|
 | 09h30|Tanjonomena |"Etape 1" | Etape 1|
-| | | | |
-| | | | |
+| 10h| Tanjonomena|"Etape 2" | Etape 2|
+| 10h20| Ryan| "Etape 3"| Etape 3|
+| 10h46| Tanjonomena| "Etape 4"| Etape 4|
 
 ---
 
@@ -459,11 +460,11 @@ Test réalisé (avant et après modification) :
 
 | Élément | Fichier ou dossier |
 |---|---|
-| Fichier de routes | |
-| Contrôleurs | |
-| Modèles ou accès base de données | |
-| Vues | |
-| Configuration de la base | |
+| Fichier de routes | app/routes.php |
+| Contrôleurs | app/controllers/InterventionController.php, app/controllers/SalaireController.php |
+| Modèles ou accès base de données | app/models/Intervention.php, app/models/Salaire.php |
+| Vues | app/views/saisie.php, app/views/liste.php, app/views/salaire.php |
+| Configuration de la base | app/config/db.php |
 
 ### 7.2 Pages réalisées
 
