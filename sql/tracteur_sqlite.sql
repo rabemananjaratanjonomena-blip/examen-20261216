@@ -108,3 +108,7 @@ INSERT INTO panne (id_tracteur, date_debut, date_fin) VALUES
 
 INSERT INTO pourcentage (date_effet, taux_inferieur, taux_superieur) VALUES
 ('2026-01-01', 6, 20);
+
+
+
+
