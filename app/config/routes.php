@@ -12,3 +12,4 @@ Flight::route('POST /salaire/pourcentages', [SalaireController::class, 'update']
 
 Flight::route('GET /saisie', [SaisieController::class, 'formulaire']);
 Flight::route('POST /saisie', [SaisieController::class, 'enregistrer']);
+Flight::route('POST /salaire/pourcentages', [SalaireController::class, 'update']);
