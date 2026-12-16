@@ -478,7 +478,7 @@ Test réalisé (avant et après modification) :
 
 Ajouter les images dans le dossier `captures/` du dépôt et les référencer :
 
-- Saisie d'une intervention : `![saisie](captures/saisie.png)`
+- Saisie d'une intervention : ![saisie](captures/saisie.png)
 - Liste par jour : ![liste](./captures/liste.png)
 - Salaire : `![salaire](captures/salaire.png)`
 
