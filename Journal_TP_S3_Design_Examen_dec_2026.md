@@ -11,7 +11,7 @@
 |---|---|
 | Promotion | DSP6 |
 | Groupe (numéro ou nom) | ETU005045 ETU004678|
-| Lien du dépôt Git | |
+| Lien du dépôt Git |https://github.com/rabemananjaratanjonomena-blip/examen-20261216.git |
 | SGBD choisi (MySQL ou PostgreSQL) |Sqlite |
 | Heure de début du TP | 8h 30|
 | Heure de fin du TP | |
@@ -213,46 +213,30 @@ SELECT
     SUM(p.surface_ha) AS hectares_travailles,
     SUM(i.recette) AS montant_recette,
     SUM(i.gasoil) AS montant_gasoil
-
 FROM affectation a
+JOIN tracteur t ON a.id_tracteur = t.id_tracteur
+JOIN chauffeur c ON a.id_chauffeur = c.id_chauffeur
+JOIN intervention i ON a.id_affectation = i.id_affectation
+JOIN parcelle p ON i.id_parcelle = p.id_parcelle
+GROUP BY a.date_jour, t.id_tracteur, c.id_chauffeur
+ORDER BY a.date_jour, t.id_tracteur;
 
-JOIN tracteur t
-    ON a.id_tracteur = t.id_tracteur
-
-JOIN chauffeur c
-    ON a.id_chauffeur = c.id_chauffeur
-
-JOIN intervention i
-    ON a.id_affectation = i.id_affectation
-
-JOIN parcelle p
-    ON i.id_parcelle = p.id_parcelle
-
-GROUP BY
-    a.date_jour,
-    t.id_tracteur,
-    c.id_chauffeur
-
-ORDER BY a.date_jour;
 ```
 
 Résultat obtenu (copie du tableau ou capture) :
 
 ```text
-+------------+---------------------+-----------+---------------------+-----------------+----------------+
-| date_jour  | tracteur            | chauffeur | hectares_travailles | montant_recette | montant_gasoil |
-+------------+---------------------+-----------+---------------------+-----------------+----------------+
-| 2026-12-07 | Kubota L4018        | Rakoto    |                2.30 |       330000.00 |       90000.00 |
-| 2026-12-07 | Massey Ferguson 240 | Rabe      |                2.00 |       250000.00 |       65000.00 |
-| 2026-12-07 | John Deere 5050     | Randria   |                2.00 |       200000.00 |       60000.00 |
-| 2026-12-08 | Kubota L4018        | Rabe      |                2.00 |       240000.00 |       70000.00 |
-| 2026-12-08 | Massey Ferguson 240 | Randria   |                2.50 |       280000.00 |       70000.00 |
-| 2026-12-08 | John Deere 5050     | Rakoto    |                4.50 |       410000.00 |      120000.00 |
-| 2026-12-09 | Kubota L4018        | Randria   |                1.50 |       170000.00 |       45000.00 |
-| 2026-12-09 | John Deere 5050     | Rabe      |                1.20 |       160000.00 |       50000.00 |
-+------------+---------------------+-----------+---------------------+-----------------+----------------+
 
-
+date_jour   tracteur             chauffeur  hectares_travailles  montant_recette  montant_gasoil
+----------  -------------------  ---------  -------------------  ---------------  --------------
+2026-12-07  Kubota L4018         Rakoto     2.3                  330000.0         90000.0
+2026-12-07  Massey Ferguson 240  Rabe       2.0                  250000.0         65000.0
+2026-12-07  John Deere 5050      Randria    2.0                  200000.0         60000.0
+2026-12-08  Kubota L4018         Rabe       2.0                  240000.0         70000.0
+2026-12-08  Massey Ferguson 240  Randria    2.5                  280000.0         70000.0
+2026-12-08  John Deere 5050      Rakoto     4.5                  410000.0         120000.0
+2026-12-09  Kubota L4018         Randria    1.5                  170000.0         45000.0
+2026-12-09  John Deere 5050      Rabe       1.2                  160000.0         50000.0
 ```
 
 Difficultés rencontrées : Un peu long à écrire .
@@ -260,26 +244,57 @@ Difficultés rencontrées : Un peu long à écrire .
 ### Demande 2 – Total du bénéfice par tracteur
 
 ```sql
+SELECT
+    t.nom AS tracteur,
+    SUM(i.recette - i.gasoil) AS benefice
+FROM tracteur t
+JOIN affectation a ON t.id_tracteur = a.id_tracteur
+JOIN intervention i ON a.id_affectation = i.id_affectation
+GROUP BY t.id_tracteur
+ORDER BY t.id_tracteur;
 
 ```
 
 Résultat obtenu :
 
 ```text
+tracteur             benefice
+-------------------  --------
+Kubota L4018         535000.0
+Massey Ferguson 240  395000.0
+John Deere 5050      540000.0
 
 ```
 
 Vérification manuelle d'au moins un total (calcul à la main) :
 
+Kubota L4018 :
+- 07/12 : 330000 − 90000 = 240000
+- 08/12 : 240000 − 70000 = 170000
+- 09/12 : 170000 − 45000 = 125000
+- Total : 535000 Ar
+
 ### Demande 3 – Total du bénéfice par jour
 
 ```sql
+SELECT
+    a.date_jour,
+    SUM(i.recette - i.gasoil) AS benefice
+FROM affectation a
+JOIN intervention i ON a.id_affectation = i.id_affectation
+GROUP BY a.date_jour
+ORDER BY a.date_jour;
 
 ```
 
 Résultat obtenu :
 
 ```text
+date_jour   benefice
+----------  --------
+2026-12-07  565000.0
+2026-12-08  670000.0
+2026-12-09  235000.0
 
 ```
 
@@ -368,11 +383,43 @@ Règle appliquée : 20 % si recette journalière ≥ recette minimum, 6 % sinon.
 
 ```sql
 
+SELECT
+    a.date_jour,
+    c.nom AS chauffeur,
+    SUM(i.recette) AS recette_journaliere,
+    t.recette_min,
+    CASE
+        WHEN SUM(i.recette) >= t.recette_min
+            THEN SUM(i.recette) * p.taux_superieur / 100
+        ELSE SUM(i.recette) * p.taux_inferieur / 100
+    END AS salaire
+FROM affectation a
+JOIN chauffeur c ON a.id_chauffeur = c.id_chauffeur
+JOIN tracteur t ON a.id_tracteur = t.id_tracteur
+JOIN intervention i ON a.id_affectation = i.id_affectation
+JOIN pourcentage p ON p.date_effet = (
+    SELECT MAX(date_effet)
+    FROM pourcentage
+    WHERE date_effet <= a.date_jour
+)
+GROUP BY a.id_affectation
+ORDER BY a.date_jour, c.id_chauffeur;
+
+-- aide IA Claude
+
 ```
 
 Résultat obtenu :
 
 ```text
+2026-12-07|Rakoto|330000.0|300000.0|66000.0
+2026-12-07|Rabe|250000.0|250000.0|50000.0
+2026-12-07|Randria|200000.0|350000.0|12000.0
+2026-12-08|Rakoto|410000.0|350000.0|82000.0
+2026-12-08|Rabe|240000.0|300000.0|14400.0
+2026-12-08|Randria|280000.0|250000.0|56000.0
+2026-12-09|Rabe|160000.0|350000.0|9600.0
+2026-12-09|Randria|170000.0|300000.0|10200.0
 
 ```
 
@@ -380,9 +427,16 @@ Résultat obtenu :
 
 Méthode choisie pour conserver les anciens salaires corrects (historique, date d'effet, autre) :
 
-Schéma de la table des pourcentages :
+Schéma de la table des pourcentages : date d'effet. Chaque modification ajoute une ligne sans écraser l'ancienne, et chaque journée utilise le dernier taux en vigueur à sa date.
 
 ```sql
+
+CREATE TABLE pourcentage (
+    id_pourcentage INTEGER PRIMARY KEY,
+    date_effet TEXT,
+    taux_inferieur REAL,
+    taux_superieur REAL
+);
 
 ```
 
@@ -390,8 +444,9 @@ Test réalisé (avant et après modification) :
 
 | Chauffeur | Jour | Salaire avant modification | Salaire après modification | Identique pour les anciens jours |
 |---|---|---|---|---|
-| | | | | |
-| | | | | |
+| Rakoto | 2026-12-07 | 66000 | 66000 | Oui |
+| Randria | 2026-12-07 | 12000 | 12000 | Oui |
+| Rakoto | 2026-12-08 | 82000 | 82000 | Oui |
 
 ---
 
