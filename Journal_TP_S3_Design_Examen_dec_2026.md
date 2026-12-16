@@ -43,10 +43,10 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 
 | Heure | Auteur | Message du commit | Étape concernée |
 |---|---|---|---|
-| 09h30|Tanjonomena |"Etape 1" | Etape 1|
-| 10h| Tanjonomena|"Etape 2" | Etape 2|
-| 10h20| Ryan| "Etape 3"| Etape 3|
-| 10h46| Tanjonomena| "Etape 4"| Etape 4|
+| 09h30|E1 |"Etape 1" | Etape 1|
+| 10h| E1|"Etape 2" | Etape 2|
+| 10h20| E2| "Etape 3"| Etape 3|
+| 10h46| E1| "Etape 4"| Etape 4|
 
 ---
 
@@ -460,18 +460,18 @@ Test réalisé (avant et après modification) :
 
 | Élément | Fichier ou dossier |
 |---|---|
-| Fichier de routes | app/routes.php |
-| Contrôleurs | app/controllers/InterventionController.php, app/controllers/SalaireController.php |
-| Modèles ou accès base de données | app/models/Intervention.php, app/models/Salaire.php |
-| Vues | app/views/saisie.php, app/views/liste.php, app/views/salaire.php |
-| Configuration de la base | app/config/db.php |
+| Fichier de routes | app/config/routes.php |
+| Contrôleurs | app/controllers/ |
+| Modèles ou accès base de données | app/models/ |
+| Vues | app/views/ |
+| Configuration de la base | app/config/config.php |
 
 ### 7.2 Pages réalisées
 
 | Page | Route | Contrôleur et méthode | Réalisée (oui, non, partielle) | Responsable |
 |---|---|---|---|---|
-| Saisie d'une intervention | | | | |
-| Liste par jour avec filtre sur la date | | | | |
+| Saisie d'une intervention | GET/saisie; POST/saisie| SaisieController; formulaire|  | |
+| Liste par jour avec filtre sur la date | GET/; GET/intervention; POST/intervention| InterventionController.php; index| oui | E1 |
 | Salaire journalier et modification des pourcentages | | | | |
 
 ### 7.3 Captures d'écran
@@ -513,7 +513,7 @@ Lister **chaque** prompt utilisé (assistant IA, moteur de recherche, forum), sa
 |---|---|---|---|---|---|
 | 1 | | | | | |
 | 2 | | | | | |
-| 3 | | | | | |
+| 3 |12h | E2 | claude | site moi les fonctions qui manquent pour la saisie de l'intervention, allons etape par etape, step by setp pour cette question. | adaptée|
 
 ### Exemple de réponse de l'IA corrigée ou rejetée
 
