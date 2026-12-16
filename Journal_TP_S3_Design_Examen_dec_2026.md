@@ -527,9 +527,9 @@ Décrire un cas où la réponse proposée était fausse ou inadaptée, et la cor
 
 ### Fonctionnalités opérationnelles
 
-- liste.php
-- saisie.php
-- salaire.php
+- Saisie d'une intervention (saisie.php)
+- Liste par jour avec filtre sur la date (liste.php)
+- Salaire journalier et modification des pourcentages (salaire.php)
 
 ### Points bloquants restants
 
